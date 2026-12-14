@@ -1,49 +1,181 @@
-# WorkNest
+# WorkNest — Project & Task Management Dashboard
 
-A full-stack project and task management dashboard built with the MERN stack. WorkNest helps users organize projects, manage tasks, track progress, and view activity through a centralized dashboard.
+<p align="center">
+  A modern full-stack workspace to organize projects, manage tasks, and track productivity.
+</p>
 
-**Live Demo:** https://worknest-dashboard.vercel.app/  
-**GitHub Repository:** https://github.com/Ultron1507/Worknest-Dashboard
+<p align="center">
+  <a href="https://worknest-dashboard.vercel.app/">Live Demo</a> •
+  <a href="https://github.com/Ultron1507/Worknest-Dashboard">GitHub Repository</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite" />
+</p>
+
+---
 
 ## Overview
 
-WorkNest provides a centralized workspace for managing projects and tasks. Users can create and organize projects, track task progress, manage their profiles, and view dashboard analytics. It also includes an admin area for user management.
+WorkNest is a full-stack project and task management application built with the MERN stack.
 
-## Features
+It provides a centralized workspace where users can organize projects, manage tasks, monitor progress, and view productivity analytics through a clean, responsive dashboard.
 
-- **Authentication:** User registration and login with JWT-based authentication.
-- **Dashboard:** View project and task summaries with visual charts.
-- **Project Management:** Create, view, update, and delete projects.
-- **Task Management:** Manage tasks, priorities, statuses, and due dates.
-- **Analytics:** Visualize project and task information with charts.
-- **User Profile:** Manage profile information and profile images.
-- **Admin Management:** Admin-only user management functionality.
-- **Responsive UI:** Interface built with React and Tailwind CSS.
-- **API Security:** Password hashing, protected routes, and API rate limiting.
+The application combines authentication, project management, task tracking, and administrative functionality into one platform.
 
-## Tech Stack
+## Application Preview
 
-| Area | Technologies |
+Add actual application screenshots to the `screenshots/` folder in the repository.
+
+| Login | Dashboard |
+|:---:|:---:|
+| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+
+| Projects | Task Management |
+|:---:|:---:|
+| ![Projects](./screenshots/projects.png) | ![Tasks](./screenshots/tasks.png) |
+
+---
+
+## Key Features
+
+### Authentication & Access Control
+- User registration and login.
+- JWT-based authentication.
+- Password hashing with bcryptjs.
+- Protected application routes.
+- Role-based administrative access.
+
+### Dashboard & Analytics
+- Centralized overview of project and task activity.
+- Summary statistics for projects and tasks.
+- Visual charts for tracking progress and task status.
+- Weekly activity visualization.
+
+### Project Management
+- Create, view, update, and delete projects.
+- Organize project information in one place.
+- Associate tasks with their respective projects.
+
+### Task Management
+- Create and manage tasks.
+- Track task status and priority.
+- Set due dates.
+- Organize tasks through the application's task-management interface.
+
+### User & Admin Management
+- View and update user profile information.
+- Upload profile images.
+- Admin-only user management functionality.
+
+### User Interface
+- Modern dark-themed interface.
+- Responsive layouts.
+- Reusable React components.
+- Interactive charts and dashboard elements.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
 |---|---|
-| Frontend | React 19, Vite 6, React Router, Tailwind CSS 4 |
+| Frontend | React 19, Vite 6, React Router 7 |
+| Styling | Tailwind CSS 4 |
 | Data Fetching | TanStack Query, Axios |
 | State Management | Zustand |
-| Charts and UI | Recharts, Radix UI, Lucide React |
+| Charts | Recharts |
+| UI Components & Icons | Radix UI, Lucide React, React Icons |
 | Backend | Node.js, Express 5 |
 | Database | MongoDB, Mongoose |
 | Authentication | JWT, bcryptjs |
 | File Uploads | Multer |
 | Deployment | Vercel, Render, MongoDB Atlas |
 
+---
+
+## Application Architecture
+
+WorkNest follows a client-server architecture.
+
+```text
+             USER
+               |
+               v
+       React Frontend
+         (Vercel)
+               |
+               | HTTP Requests
+               v
+       Express REST API
+         (Render)
+               |
+        Authentication
+        Route Middleware
+               |
+               v
+          Controllers
+               |
+               v
+          Mongoose
+               |
+               v
+        MongoDB Atlas
+```
+
+**Request flow:**
+
+1. The user interacts with the React frontend.
+2. The frontend sends HTTP requests to the Express API.
+3. Authentication middleware validates protected requests.
+4. Controllers handle application logic.
+5. Mongoose communicates with MongoDB.
+6. The API returns data to the frontend.
+
+---
+
+## Project Structure
+
+```text
+Worknest-Dashboard/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   └── server.js
+│
+├── frontend/
+│   └── client/
+│       ├── public/
+│       └── src/
+│           ├── components/
+│           ├── hooks/
+│           ├── lib/
+│           └── pages/
+│
+└── README.md
+```
+
+---
+
 ## Getting Started
 
-Follow these steps to run WorkNest locally.
+Follow the steps below to run WorkNest locally.
 
 ### Prerequisites
 
 - Node.js and npm
 - Git
-- MongoDB database (MongoDB Atlas or local MongoDB)
+- MongoDB Atlas account or local MongoDB instance
 
 ### 1. Clone the repository
 
@@ -52,14 +184,14 @@ git clone https://github.com/Ultron1507/Worknest-Dashboard.git
 cd Worknest-Dashboard
 ```
 
-### 2. Set up the backend
+### 2. Configure the backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the `backend` directory:
+Create a `.env` file inside the `backend/` directory:
 
 ```env
 NODE_ENV=development
@@ -75,28 +207,22 @@ Start the backend:
 npm run dev
 ```
 
-The API runs at:
+The backend runs at `http://localhost:5000` by default.
 
-```text
-http://localhost:5000
-```
+Verify the API using:
 
-Check the API health endpoint:
+`http://localhost:5000/api/health`
 
-```text
-http://localhost:5000/api/health
-```
+### 3. Configure the frontend
 
-### 3. Set up the frontend
-
-Open a second terminal from the repository root:
+Open another terminal from the repository root:
 
 ```bash
 cd frontend/client
 npm install
 ```
 
-Create a `.env` file inside `frontend/client`:
+Create a `.env` file inside `frontend/client/`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -108,110 +234,102 @@ Start the frontend:
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
+Open the local URL displayed by Vite, usually `http://localhost:5173`.
 
-```text
-http://localhost:5173
-```
+---
 
 ## Available Scripts
 
 ### Backend
 
-Run these commands from the `backend` directory.
+Run inside `backend/`.
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start the backend development server |
-| `npm start` | Start the backend server |
+| `npm run dev` | Start development server |
+| `npm start` | Start production server |
 
 ### Frontend
 
-Run these commands from the `frontend/client` directory.
+Run inside `frontend/client/`.
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build |
-| `npm run preview` | Preview the production build |
+| `npm run dev` | Start development server |
+| `npm run build` | Generate production build |
+| `npm run preview` | Preview production build |
 | `npm run lint` | Run ESLint |
 
-## API Route Groups
+---
 
-The backend exposes the following route groups:
+## API Overview
 
-| Endpoint | Purpose |
+All application API routes use the `/api` prefix.
+
+| Endpoint | Responsibility |
 |---|---|
-| `/api/auth` | User registration and login |
+| `/api/auth` | Registration and login |
 | `/api/user` | User profile operations |
-| `/api/admin` | Admin user-management operations |
-| `/api/projects` | Project management |
-| `/api/tasks` | Task management |
+| `/api/admin` | Administrative user management |
+| `/api/projects` | Project operations |
+| `/api/tasks` | Task operations |
 | `/api/health` | API health check |
 
-Protected endpoints require authentication. Admin endpoints are restricted to authorized admin users.
+Protected endpoints require valid authentication. Administrative endpoints require appropriate authorization.
+
+---
 
 ## Deployment
 
-WorkNest is deployed using:
+WorkNest is deployed using the following services:
 
-- **Frontend:** Vercel
-- **Backend:** Render
-- **Database:** MongoDB Atlas
-
-Configure environment variables through your hosting provider's environment settings.
-
-### Backend Environment Variables
-
-| Variable | Purpose |
+| Component | Platform |
 |---|---|
-| `MONGO_URI` | MongoDB connection string |
-| `JWT_SECRET` | Secret used for JWT authentication |
-| `NODE_ENV` | Application environment |
-| `PORT` | Backend server port |
-| `CLIENT_URL` | Allowed frontend origin |
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
 
-### Frontend Environment Variable
+Configure the required environment variables in the respective hosting platforms. Never commit production credentials to the repository.
 
-| Variable | Purpose |
-|---|---|
-| `VITE_API_URL` | Backend API base URL, ending in `/api` |
+---
 
-## Security
+## Security Considerations
 
-- Keep database credentials and authentication secrets private.
-- Never commit `.env` files or secret values to GitHub.
-- Use strong, unique JWT secrets.
-- Restrict database permissions to the application database.
-- Configure production environment variables through the hosting provider.
+- Passwords are hashed using bcryptjs.
+- JWT authentication is used for protected routes.
+- API rate limiting helps control excessive requests.
+- Database credentials and JWT secrets are stored in environment variables.
+- Database access should be restricted to the application's required permissions.
 
-## Testing
+---
 
-The repository does not currently include an automated test suite.
+## Future Improvements
 
-For frontend changes, use the available lint and production-build commands:
+Potential areas for further development:
 
-```bash
-npm run lint
-npm run build
-```
+- Automated backend and frontend testing.
+- More detailed project reporting.
+- Additional collaboration and productivity features.
+- Improved notification functionality.
 
-Run these commands from `frontend/client`.
-
-## Contributing
-
-Contributions and practical feedback are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Verify your changes locally.
-5. Submit a pull request.
+---
 
 ## Author
 
 **Puspita Das**
 
-GitHub: https://github.com/Ultron1507
+Full-Stack Developer | MERN Stack
 
-If you try WorkNest, feedback about usability, bugs, and possible improvements is welcome. You can share feedback through the repository's Issues section.
+- GitHub: [@Ultron1507](https://github.com/Ultron1507)
+- Project: [WorkNest Dashboard](https://github.com/Ultron1507/Worknest-Dashboard)
+- Live Application: [worknest-dashboard.vercel.app](https://worknest-dashboard.vercel.app/)
+
+---
+
+<p align="center">
+  If you find WorkNest interesting, consider giving the repository a ⭐.
+</p>
+
+<p align="center">
+  Built with React, Node.js, Express, and MongoDB.
+</p>
